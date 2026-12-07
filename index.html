@@ -670,8 +670,17 @@
             color: var(--accent);
         }
 
-        .download-reqs a {
+        .download-reqs a,
+        .downloads-note a {
             color: var(--accent);
+        }
+
+        .downloads-note strong {
+            color: var(--text);
+        }
+
+        .downloads-note + .downloads-note {
+            margin-top: -1.25rem;
         }
 
         .download-items {
@@ -1137,7 +1146,8 @@
                 <div class="accent-line"></div>
                 <p>Software y drivers para tus dispositivos G-Force</p>
             </div>
-            <p class="downloads-note">Todos los programas son para Windows 10 u 11 de 64 bits. En general, cualquier computador con Windows de 2016 en adelante cumple los requisitos. Por ahora no hay versión para macOS ni Linux.</p>
+            <p class="downloads-note">Los programas que se descargan aquí son para Windows 10 u 11 de 64 bits. En general, cualquier computador con Windows de 2016 en adelante cumple los requisitos.</p>
+            <p class="downloads-note"><strong>¿Usas Mac?</strong> El software de plataforma de fuerza y celda de carga también funciona en Mac de 2016 en adelante, pero la instalación la realiza de forma remota un técnico de Garrido Sportech. <a href="https://wa.me/56921711836?text=Hola,%20quiero%20coordinar%20la%20instalaci%C3%B3n%20remota%20del%20software%20en%20mi%20Mac" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> para coordinarla.</p>
 
             <div class="downloads-grid">
                 <div class="download-category fade-in">
@@ -1148,6 +1158,7 @@
                         <li>Windows 10 u 11 de 64 bits</li>
                         <li>1 puerto USB libre</li>
                         <li>Driver USB instalado (ver <a href="#drivers">Drivers</a>)</li>
+                        <li>Mac de 2016 en adelante: instalación remota con un técnico de Garrido Sportech</li>
                     </ul>
                     <div class="download-items">
                         <a href="https://github.com/vgarrido1995/garridosportech/releases/download/v12.912-experimental/G-FORCE_RFD_Analyzer_v12.912_Experimental.exe" class="download-btn" style="background: linear-gradient(135deg, #00D4FF, #10B981); color: #0B1020; font-weight: 700; border: 2px solid #6EF3FF; box-shadow: 0 4px 30px rgba(16,185,129,0.7); font-size: 1.15rem; animation: pulse-gold 2s infinite;">
@@ -1177,6 +1188,7 @@
                         <li>Windows 10 u 11 de 64 bits</li>
                         <li>1 puerto USB libre</li>
                         <li>Driver USB instalado (ver <a href="#drivers">Drivers</a>)</li>
+                        <li>Mac de 2016 en adelante: instalación remota con un técnico de Garrido Sportech</li>
                     </ul>
                     <div class="download-items">
                         <a href="https://github.com/vgarrido1995/garridosportech/releases/download/jumpanalyzer-v6.8-experimental/GARRIDO_JumpAnalyzer_Pro_v6.8_Experimental.exe" class="download-btn" style="background: linear-gradient(135deg, #064e3b, #059669, #00d4ff); color: white; font-weight: 700; border: 2px solid #34d399; box-shadow: 0 4px 30px rgba(5,150,105,0.5); font-size: 1.1rem;">
@@ -1239,7 +1251,8 @@
                     <ul class="download-reqs">
                         <li>Driver USB (CH340) para dinamómetro y plataforma de fuerza</li>
                         <li>La plataforma de contacto no lo necesita</li>
-                        <li>En macOS y Linux solo está disponible el driver; los programas son para Windows</li>
+                        <li>En Mac, el programa lo instala un técnico de forma remota</li>
+                        <li>En Linux por ahora solo está disponible el driver</li>
                     </ul>
                     <div class="download-items">
                         <a href="https://github.com/vgarrido1995/garridosportech/releases/download/v1.0/CH34x_Install_Windows_v3_4.zip" class="download-btn windows">
