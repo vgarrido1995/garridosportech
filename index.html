@@ -638,6 +638,42 @@
             color: var(--text-muted);
         }
 
+        .downloads-note {
+            max-width: 720px;
+            margin: 0 auto 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .download-reqs {
+            list-style: none;
+            margin: -0.75rem 0 1.5rem;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .download-reqs li {
+            position: relative;
+            padding-left: 1.3rem;
+        }
+
+        .download-reqs li::before {
+            content: "\2713";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .download-reqs a {
+            color: var(--accent);
+        }
+
         .download-items {
             display: flex;
             flex-direction: column;
@@ -1101,12 +1137,18 @@
                 <div class="accent-line"></div>
                 <p>Software y drivers para tus dispositivos G-Force</p>
             </div>
-            
+            <p class="downloads-note">Todos los programas son para Windows 10 u 11 de 64 bits. En general, cualquier computador con Windows de 2016 en adelante cumple los requisitos. Por ahora no hay versión para macOS ni Linux.</p>
+
             <div class="downloads-grid">
                 <div class="download-category fade-in">
                     <h3>Plataforma de fuerza y celda de carga</h3>
                     <p class="download-description">Software de isometría — G-FORCE RFD Analyzer</p>
                     <p class="download-platform">Software para Windows</p>
+                    <ul class="download-reqs">
+                        <li>Windows 10 u 11 de 64 bits</li>
+                        <li>1 puerto USB libre</li>
+                        <li>Driver USB instalado (ver <a href="#drivers">Drivers</a>)</li>
+                    </ul>
                     <div class="download-items">
                         <a href="https://github.com/vgarrido1995/garridosportech/releases/download/v12.912-experimental/G-FORCE_RFD_Analyzer_v12.912_Experimental.exe" class="download-btn" style="background: linear-gradient(135deg, #00D4FF, #10B981); color: #0B1020; font-weight: 700; border: 2px solid #6EF3FF; box-shadow: 0 4px 30px rgba(16,185,129,0.7); font-size: 1.15rem; animation: pulse-gold 2s infinite;">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
@@ -1131,6 +1173,11 @@
                     <h3>Plataforma de fuerza</h3>
                     <p class="download-description">Aplicación de salto — GARRIDO JumpAnalyzer</p>
                     <p class="download-platform">Software para Windows</p>
+                    <ul class="download-reqs">
+                        <li>Windows 10 u 11 de 64 bits</li>
+                        <li>1 puerto USB libre</li>
+                        <li>Driver USB instalado (ver <a href="#drivers">Drivers</a>)</li>
+                    </ul>
                     <div class="download-items">
                         <a href="https://github.com/vgarrido1995/garridosportech/releases/download/jumpanalyzer-v6.8-experimental/GARRIDO_JumpAnalyzer_Pro_v6.8_Experimental.exe" class="download-btn" style="background: linear-gradient(135deg, #064e3b, #059669, #00d4ff); color: white; font-weight: 700; border: 2px solid #34d399; box-shadow: 0 4px 30px rgba(5,150,105,0.5); font-size: 1.1rem;">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
@@ -1167,6 +1214,12 @@
                     <h3>Plataforma de contacto</h3>
                     <p class="download-description">Aplicación de salto — GARRIDO Jump</p>
                     <p class="download-platform">Software para Windows</p>
+                    <ul class="download-reqs">
+                        <li>Windows 10 u 11 de 64 bits</li>
+                        <li>1 puerto USB libre</li>
+                        <li>No necesita driver ni instalación</li>
+                        <li>Pantalla de 1366 × 768 o más (v5.0)</li>
+                    </ul>
                     <div class="download-items">
                         <a href="https://github.com/vgarrido1995/garridosportech/releases/download/gjump-v5.0/GARRIDO_Jump_v5.0.exe" class="download-btn" style="background: linear-gradient(135deg, #ff6b35, #f7c948); color: #1a1a2e; font-weight: 700; border: 2px solid #ff6b35; box-shadow: 0 4px 25px rgba(255,107,53,0.55); font-size: 1.1rem; animation: pulse-gold 2s infinite;">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
@@ -1179,10 +1232,15 @@
                     </div>
                 </div>
 
-                <div class="download-category fade-in">
+                <div class="download-category fade-in" id="drivers">
                     <div class="category-icon"></div>
                     <h3>Drivers para dinamómetro y plataforma de fuerza</h3>
                     <p class="download-platform">Selecciona tu sistema operativo</p>
+                    <ul class="download-reqs">
+                        <li>Driver USB (CH340) para dinamómetro y plataforma de fuerza</li>
+                        <li>La plataforma de contacto no lo necesita</li>
+                        <li>En macOS y Linux solo está disponible el driver; los programas son para Windows</li>
+                    </ul>
                     <div class="download-items">
                         <a href="https://github.com/vgarrido1995/garridosportech/releases/download/v1.0/CH34x_Install_Windows_v3_4.zip" class="download-btn windows">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12V6.75l6-1.32v6.48L3 12zm17-9v8.75l-10 .15V5.21L20 3zM3 13l6 .09v6.81l-6-1.15V13zm17 .25V22l-10-1.91V13.1l10 .15z"/></svg>
