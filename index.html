@@ -708,6 +708,57 @@
             transform: translateY(-2px);
         }
 
+        .download-btn.dl-main,
+        .download-btn.dl-alt {
+            justify-content: flex-start;
+            gap: 0.9rem;
+            padding: 0.9rem 1.25rem;
+            border: 1px solid transparent;
+        }
+
+        .download-btn.dl-main svg,
+        .download-btn.dl-alt svg {
+            flex-shrink: 0;
+        }
+
+        .download-btn.dl-alt {
+            background: transparent;
+            color: var(--text);
+            border-color: rgba(0, 212, 170, 0.45);
+        }
+
+        .download-btn.dl-alt:hover {
+            background: rgba(0, 212, 170, 0.12);
+        }
+
+        .dl-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            line-height: 1.3;
+        }
+
+        .dl-name {
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .dl-meta {
+            font-weight: 500;
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+
+        .download-older {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .download-older a {
+            color: var(--text-muted);
+        }
+
         .download-btn.windows { background: #0078D4; color: white; }
         .download-btn.windows:hover { background: #006BC1; }
         .download-btn.mac { background: #555555; color: white; }
@@ -1152,7 +1203,7 @@
             <div class="downloads-grid">
                 <div class="download-category fade-in">
                     <h3>Plataforma de fuerza y celda de carga</h3>
-                    <p class="download-description">Software de isometría — G-FORCE RFD Analyzer</p>
+                    <p class="download-description">Software de isometría — G-Force RFD Analyzer</p>
                     <p class="download-platform">Software para Windows</p>
                     <ul class="download-reqs">
                         <li>Windows 10 u 11 de 64 bits</li>
@@ -1161,23 +1212,16 @@
                         <li>Mac de 2016 en adelante: instalación remota con un técnico de Garrido Sportech</li>
                     </ul>
                     <div class="download-items">
-                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/v12.912-experimental/G-FORCE_RFD_Analyzer_v12.912_Experimental.exe" class="download-btn" style="background: linear-gradient(135deg, #00D4FF, #10B981); color: #0B1020; font-weight: 700; border: 2px solid #6EF3FF; box-shadow: 0 4px 30px rgba(16,185,129,0.7); font-size: 1.15rem; animation: pulse-gold 2s infinite;">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                            🧪 G-FORCE RFD Analyzer v12.912 Experimental — NUEVA VERSIÓN
+                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/v10.5-pro/GFORCE_RFD_Analyzer_v10.5.exe" class="download-btn dl-main">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                            <span class="dl-text"><span class="dl-name">G-Force RFD Analyzer</span><span class="dl-meta">Versión 10.5 · estable (recomendada)</span></span>
                         </a>
-                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/v10.5-pro/GFORCE_RFD_Analyzer_v10.5.exe" class="download-btn" style="background: linear-gradient(135deg, #6EF3FF, #10B981); color: #0B1020; font-weight: 700; border: 2px solid #6EF3FF; box-shadow: 0 4px 25px rgba(110,243,255,0.6); font-size: 1.05rem;">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                            🚀 G-FORCE RFD Analyzer v10.5 Pro
-                        </a>
-                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/v10.0-isometria/GFORCE_Pro_v10.exe" class="download-btn" style="background: linear-gradient(135deg, #00ff87, #60efff); color: #1a1a2e; font-weight: 700; border: 2px solid #00ff87; box-shadow: 0 4px 20px rgba(0,255,135,0.5);">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                            G-Force Pro v10.0 - Isometría Marzo 2025
-                        </a>
-                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/v9.0-experimental/GFORCE_Pro_v9_Experimental.exe" class="download-btn" style="background: linear-gradient(135deg, #00c9ff, #92fe9d); color: #1a1a2e; font-weight: 700; border: 2px solid #00c9ff; box-shadow: 0 4px 15px rgba(0,201,255,0.4);">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                            G-Force Pro v9.0 - Isometría Multi-Mode
+                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/v12.912-experimental/G-FORCE_RFD_Analyzer_v12.912_Experimental.exe" class="download-btn dl-alt">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                            <span class="dl-text"><span class="dl-name">G-Force RFD Analyzer</span><span class="dl-meta">Versión 12.912 · beta (en prueba)</span></span>
                         </a>
                     </div>
+                    <p class="download-older"><a href="https://github.com/vgarrido1995/garridosportech/releases" target="_blank" rel="noopener">Versiones anteriores</a></p>
                 </div>
 
                 <div class="download-category fade-in">
@@ -1191,35 +1235,16 @@
                         <li>Mac de 2016 en adelante: instalación remota con un técnico de Garrido Sportech</li>
                     </ul>
                     <div class="download-items">
-                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/jumpanalyzer-v6.8-experimental/GARRIDO_JumpAnalyzer_Pro_v6.8_Experimental.exe" class="download-btn" style="background: linear-gradient(135deg, #064e3b, #059669, #00d4ff); color: white; font-weight: 700; border: 2px solid #34d399; box-shadow: 0 4px 30px rgba(5,150,105,0.5); font-size: 1.1rem;">
+                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/jumpanalyzer-v6.4/GARRIDO_JumpAnalyzer_Pro_v6.4.exe" class="download-btn dl-main">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                            GARRIDO JumpAnalyzer Pro v6.8 — Experimental
+                            <span class="dl-text"><span class="dl-name">GARRIDO JumpAnalyzer</span><span class="dl-meta">Versión 6.4 · estable (recomendada)</span></span>
                         </a>
-                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/jumpanalyzer-v6.7-experimental/GARRIDO_JumpAnalyzer_Pro_v6.7.exe" class="download-btn" style="background: linear-gradient(135deg, #064e3b, #059669, #00d4ff); color: white; font-weight: 700; border: 2px solid #34d399; box-shadow: 0 4px 30px rgba(5,150,105,0.5); font-size: 1.1rem;">
+                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/jumpanalyzer-v6.8-experimental/GARRIDO_JumpAnalyzer_Pro_v6.8_Experimental.exe" class="download-btn dl-alt">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                            GARRIDO JumpAnalyzer Pro v6.7-MRJ — Experimental
-                        </a>
-                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/jumpanalyzer-v6.6-experimental/GARRIDO_JumpAnalyzer_Pro_v6.6.exe" class="download-btn" style="background: linear-gradient(135deg, #064e3b, #059669, #00d4ff); color: white; font-weight: 700; border: 2px solid #34d399; box-shadow: 0 4px 30px rgba(5,150,105,0.5); font-size: 1.1rem;">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                            &#129514; GARRIDO JumpAnalyzer Pro v6.6 - EXPERIMENTAL - ABRIR SESIONES
-                        </a>
-                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/jumpanalyzer-v6.5-experimental/GARRIDO_JumpAnalyzer_Pro_v6.5_Experimental.exe" class="download-btn" style="background: linear-gradient(135deg, #312e81, #7c3aed, #00d4ff); color: white; font-weight: 700; border: 2px solid #a78bfa; box-shadow: 0 4px 30px rgba(124,58,237,0.55); font-size: 1.1rem;">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                            🧪 GARRIDO JumpAnalyzer Pro v6.5 — EXPERIMENTAL
-                        </a>
-                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/jumpanalyzer-v6.4/GARRIDO_JumpAnalyzer_Pro_v6.4.exe" class="download-btn" style="background: linear-gradient(135deg, #082f49, #00d4ff, #10b981); color: white; font-weight: 700; border: 2px solid #10b981; box-shadow: 0 4px 30px rgba(16,185,129,0.55); font-size: 1.1rem; animation: pulse-gold 2s infinite;">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                            🦘 GARRIDO JumpAnalyzer Pro v6.4 — NUEVA VERSIÓN
-                        </a>
-                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/v6.2-2026-06-21/GARRIDO_JumpAnalyzer_Pro_v6.2.exe" class="download-btn" style="background: linear-gradient(135deg, #764ba2, #00d4ff); color: white; font-weight: 700; border: 2px solid #00d4ff; box-shadow: 0 4px 25px rgba(0,212,255,0.6); font-size: 1.05rem;">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                            🦘 GARRIDO JumpAnalyzer Pro v6.2 — Plataforma Dual
-                        </a>
-                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/jumpanalyzer-v6.1/GARRIDO_JumpAnalyzer_Pro_v6.1.exe" class="download-btn" style="background: linear-gradient(135deg, #764ba2, #00d4ff); color: white; font-weight: 700; border: 2px solid #00d4ff; box-shadow: 0 4px 30px rgba(0,212,255,0.7); font-size: 1.15rem; animation: pulse-gold 2s infinite;">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                            🧘 GARRIDO JumpAnalyzer Pro v6.1 — NUEVA VERSIÓN
+                            <span class="dl-text"><span class="dl-name">GARRIDO JumpAnalyzer</span><span class="dl-meta">Versión 6.8 · beta (en prueba)</span></span>
                         </a>
                     </div>
+                    <p class="download-older"><a href="https://github.com/vgarrido1995/garridosportech/releases" target="_blank" rel="noopener">Versiones anteriores</a></p>
                 </div>
 
                 <div class="download-category fade-in">
@@ -1233,13 +1258,13 @@
                         <li>Pantalla de 1366 × 768 o más (v5.0)</li>
                     </ul>
                     <div class="download-items">
-                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/gjump-v5.0/GARRIDO_Jump_v5.0.exe" class="download-btn" style="background: linear-gradient(135deg, #ff6b35, #f7c948); color: #1a1a2e; font-weight: 700; border: 2px solid #ff6b35; box-shadow: 0 4px 25px rgba(255,107,53,0.55); font-size: 1.1rem; animation: pulse-gold 2s infinite;">
+                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/gjump-v5.0/GARRIDO_Jump_v5.0.exe" class="download-btn dl-main">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                            GARRIDO Jump v5.0 — NUEVA VERSIÓN
+                            <span class="dl-text"><span class="dl-name">GARRIDO Jump</span><span class="dl-meta">Versión 5.0 · nueva</span></span>
                         </a>
-                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/v4.1-numba/GARRIDO_JUMP_v4_Numba.exe" class="download-btn" style="background: linear-gradient(135deg, #ff6b35, #f7c948); color: #1a1a2e; font-weight: 700; border: 2px solid #ff6b35; box-shadow: 0 4px 15px rgba(255,107,53,0.4);">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                            GARRIDO Jump v4 - Plataforma de Contacto
+                        <a href="https://github.com/vgarrido1995/garridosportech/releases/download/v4.1-numba/GARRIDO_JUMP_v4_Numba.exe" class="download-btn dl-alt">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                            <span class="dl-text"><span class="dl-name">GARRIDO Jump</span><span class="dl-meta">Versión 4 · anterior</span></span>
                         </a>
                     </div>
                 </div>
