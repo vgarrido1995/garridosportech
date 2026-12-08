@@ -73,7 +73,7 @@
 
         .nav-links {
             display: flex;
-            gap: 2rem;
+            gap: clamp(.65rem, 1.5vw, 1.5rem);
             list-style: none;
         }
 
@@ -863,6 +863,12 @@
             }
         }
 
+        @media (max-width: 1000px) {
+            .nav-links { display: none; }
+            .mobile-menu { display: flex; }
+            .nav-links { max-height: 75dvh; overflow-y: auto; }
+        }
+
         @media (max-width: 768px) {
             .nav-links {
                 display: none;
@@ -912,6 +918,7 @@
                 <li><a href="#cursos">Cursos</a></li>
                 <li><a href="#contacto">Contacto</a></li>
                 <li><a href="#descargas">Descargas</a></li>
+                <li><a href="legal.html">Información legal</a></li>
             </ul>
             <div class="mobile-menu">
                 <span></span>
