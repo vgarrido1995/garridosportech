@@ -586,6 +586,11 @@
             font-size: 0.9rem;
         }
 
+        .legal-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem 1.5rem; margin-top: 1.2rem; }
+        .legal-footer-links a, .privacy-note a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+        .legal-footer-links a { font-size: .9rem; }
+        .privacy-note { color: var(--text-muted); font-size: .85rem; margin-bottom: 1rem; }
+
         /* Animations */
         @keyframes fadeInUp {
             from {
@@ -1182,6 +1187,7 @@
                             <label for="message">Mensaje</label>
                             <textarea id="message" name="message" required placeholder="¿En qué podemos ayudarte?"></textarea>
                         </div>
+                        <p class="privacy-note">Utilizamos tus datos para responder tu consulta mediante nuestro proveedor de formularios. Consulta la <a href="legal.html#privacidad">política de privacidad</a>. Evita incluir datos sensibles de terceros.</p>
                         <button type="submit" class="submit-btn">Enviar Mensaje</button>
                     </form>
                 </div>
@@ -1308,6 +1314,12 @@
     <footer>
         <img src="Garrido blanco.jpg" alt="Garrido Sportech" class="footer-logo">
         <p>© 2026 Garrido Sportech. Tecnología aplicada al rendimiento humano.</p>
+        <div class="legal-footer-links" role="navigation" aria-label="Información legal">
+            <a href="legal.html#garantias">Garantías y devoluciones</a>
+            <a href="legal.html#condiciones">Condiciones comerciales</a>
+            <a href="legal.html#soporte">Soporte y software</a>
+            <a href="legal.html#privacidad">Política de privacidad</a>
+        </div>
     </footer>
 
     <script>
