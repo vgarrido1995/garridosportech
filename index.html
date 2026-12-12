@@ -781,6 +781,344 @@
         .download-btn.linux { background: #FCC624; color: #333; }
         .download-btn.linux:hover { background: #E4B020; }
 
+        button.download-btn {
+            font: inherit;
+            font-weight: 600;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .download-btn.dl-video {
+            width: 100%;
+        }
+
+        /* Video Tutorials Section */
+        #tutoriales {
+            background: var(--bg-dark);
+        }
+
+        .tutorials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tutorial-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-card);
+            border: 1px solid rgba(0, 212, 170, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .tutorial-thumb {
+            position: relative;
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            padding: 0;
+            border: 0;
+            background: var(--primary);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .tutorial-thumb img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease, opacity 0.3s;
+        }
+
+        .tutorial-thumb:hover img,
+        .tutorial-thumb:focus-visible img {
+            transform: scale(1.03);
+            opacity: 0.8;
+        }
+
+        .tutorial-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 76px;
+            height: 76px;
+            margin: -38px 0 0 -38px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .tutorial-play svg {
+            width: 36px;
+            height: 36px;
+            margin-left: 4px;
+        }
+
+        .tutorial-thumb:hover .tutorial-play,
+        .tutorial-thumb:focus-visible .tutorial-play {
+            transform: scale(1.08);
+            background: var(--accent-hover);
+        }
+
+        .tutorial-duration {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            padding: 0.15rem 0.55rem;
+            border-radius: 6px;
+            background: rgba(5, 13, 24, 0.85);
+            color: var(--text);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .tutorial-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 1.5rem 1.75rem 1.75rem;
+        }
+
+        .tutorial-body h3 {
+            font-size: 1.3rem;
+        }
+
+        .tutorial-meta {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .tutorial-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .tutorial-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: auto;
+            padding-top: 0.75rem;
+        }
+
+        .tutorial-actions .download-btn {
+            padding: 0.8rem 1.35rem;
+            border: 1px solid transparent;
+        }
+
+        .tutorial-actions .download-btn.dl-alt {
+            border-color: rgba(0, 212, 170, 0.45);
+        }
+
+        .tutorials-note {
+            margin-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Video tutorial window */
+        html.modal-open {
+            overflow: hidden;
+        }
+
+        .video-modal {
+            /* the third limit keeps the 16:9 video, the title and the chapters inside the screen height */
+            width: min(1240px, calc(100vw - 2rem), calc((100vh - 11rem) * 16 / 9 + 352px));
+            max-width: none;
+            max-height: calc(100vh - 2rem);
+            margin: auto;
+            padding: 0;
+            border: 1px solid rgba(0, 212, 170, 0.25);
+            border-radius: 16px;
+            background: var(--primary);
+            color: var(--text);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            overflow: auto;
+        }
+
+        .video-modal::backdrop {
+            background: rgba(2, 6, 14, 0.88);
+            backdrop-filter: blur(4px);
+        }
+
+        .video-modal-box {
+            padding: 1.25rem 1.5rem 1.5rem;
+        }
+
+        .video-modal-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .video-modal-kicker {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .video-modal-head h3 {
+            font-size: 1.4rem;
+            line-height: 1.25;
+        }
+
+        .video-modal-meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .video-modal-close {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .video-modal-close:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .video-modal-main {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 280px;
+            gap: 1.25rem;
+        }
+
+        .video-modal-player video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: calc(100vh - 11rem);
+            background: #000;
+            border-radius: 10px;
+        }
+
+        .video-modal-side {
+            position: relative;
+            min-height: 240px;
+        }
+
+        .video-modal-side-inner {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-modal-side-title {
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .video-modal-chapters {
+            flex: 1;
+            list-style: none;
+            overflow-y: auto;
+            padding-right: 0.25rem;
+        }
+
+        .video-modal-chapters button {
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 0.45rem 0.65rem;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-muted);
+            font: inherit;
+            font-size: 0.9rem;
+            line-height: 1.35;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .video-modal-chapters button:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+        }
+
+        .video-modal-chapters button[aria-current="true"] {
+            background: rgba(0, 212, 170, 0.14);
+            color: var(--text);
+        }
+
+        .video-modal-chapters .ch-time {
+            flex-shrink: 0;
+            min-width: 2.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .video-modal-side .download-btn {
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 900px) {
+            .video-modal {
+                width: calc(100vw - 2rem);
+            }
+
+            .video-modal-main {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .video-modal-side {
+                min-height: 0;
+            }
+
+            .video-modal-side-inner {
+                position: static;
+            }
+
+            .video-modal-chapters {
+                max-height: 40vh;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .video-modal {
+                width: calc(100vw - 1rem);
+                max-height: calc(100vh - 1rem);
+            }
+
+            .video-modal-box {
+                padding: 1rem;
+            }
+
+            .video-modal-head h3 {
+                font-size: 1.15rem;
+            }
+        }
+
         /* Floating WhatsApp Button */
         .whatsapp-float {
             position: fixed;
@@ -879,6 +1217,11 @@
             .nav-links { max-height: 75dvh; overflow-y: auto; }
         }
 
+        @media (min-width: 1001px) and (max-width: 1120px) {
+            .nav-links { gap: 0.6rem; }
+            .nav-links a { font-size: 0.88rem; }
+        }
+
         @media (max-width: 768px) {
             .nav-links {
                 display: none;
@@ -928,6 +1271,7 @@
                 <li><a href="#cursos">Cursos</a></li>
                 <li><a href="#contacto">Contacto</a></li>
                 <li><a href="#descargas">Descargas</a></li>
+                <li><a href="#tutoriales">Tutoriales</a></li>
                 <li><a href="legal.html">Información legal</a></li>
             </ul>
             <div class="mobile-menu">
@@ -1244,10 +1588,14 @@
                             <span class="dl-text"><span class="dl-name">G-Force RFD Analyzer</span><span class="dl-meta">Versión 10.5 · anterior</span></span>
                         </a>
                     </div>
-                    <a href="manuales/Manual_GFORCE_RFD_Analyzer_v12.912.pdf" class="download-btn dl-alt dl-manual" target="_blank" rel="noopener">
+                    <a href="manuales/Manual_GFORCE_RFD_Analyzer_v12.913.pdf" class="download-btn dl-alt dl-manual" target="_blank" rel="noopener">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM9 4h2v5l-1-.75L9 9V4zm9 16H6V4h1v9l3-2.25L13 13V4h5v16z"/></svg>
-                        <span class="dl-text"><span class="dl-name">Manual de uso</span><span class="dl-meta">PDF · versión 12.912</span></span>
+                        <span class="dl-text"><span class="dl-name">Manual de uso</span><span class="dl-meta">PDF · versión 12.913</span></span>
                     </a>
+                    <button type="button" class="download-btn dl-alt dl-manual dl-video" data-video="gforce">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        <span class="dl-text"><span class="dl-name">Video tutorial</span><span class="dl-meta">11 min · versión 12.913</span></span>
+                    </button>
                     <p class="download-older"><a href="https://github.com/vgarrido1995/garridosportech/releases" target="_blank" rel="noopener">Versiones anteriores</a></p>
                 </div>
 
@@ -1275,6 +1623,10 @@
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM9 4h2v5l-1-.75L9 9V4zm9 16H6V4h1v9l3-2.25L13 13V4h5v16z"/></svg>
                         <span class="dl-text"><span class="dl-name">Manual de uso</span><span class="dl-meta">PDF · versión 6.9</span></span>
                     </a>
+                    <button type="button" class="download-btn dl-alt dl-manual dl-video" data-video="jumpanalyzer">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        <span class="dl-text"><span class="dl-name">Video tutorial</span><span class="dl-meta">6 min · versión 6.9</span></span>
+                    </button>
                     <p class="download-older"><a href="https://github.com/vgarrido1995/garridosportech/releases" target="_blank" rel="noopener">Versiones anteriores</a></p>
                 </div>
 
@@ -1327,6 +1679,85 @@
             </div>
         </div>
     </section>
+
+    <!-- Video Tutorials Section -->
+    <section id="tutoriales">
+        <div class="container">
+            <div class="section-title">
+                <h2>Videos tutoriales</h2>
+                <div class="accent-line"></div>
+                <p>Aprende a usar nuestro software paso a paso. Cada video sigue los capítulos del manual de uso y tiene narración y subtítulos.</p>
+            </div>
+
+            <div class="tutorials-grid">
+                <article class="tutorial-card fade-in" id="tutorial-gforce">
+                    <button type="button" class="tutorial-thumb" data-video="gforce" aria-label="Ver el video tutorial de G-Force RFD Analyzer">
+                        <img src="videos/poster_gforce_v12.913.jpg" alt="" width="1280" height="720" loading="lazy">
+                        <span class="tutorial-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                        <span class="tutorial-duration">11:22</span>
+                    </button>
+                    <div class="tutorial-body">
+                        <h3>G-Force RFD Analyzer</h3>
+                        <p class="tutorial-meta">Plataforma de fuerza y celda de carga · versión 12.913</p>
+                        <p class="tutorial-text">Cómo preparar la sesión, medir una contracción isométrica, leer la fuerza y la RFD, revisar asimetrías y seguimiento, y exportar el informe.</p>
+                        <div class="tutorial-actions">
+                            <button type="button" class="download-btn" data-video="gforce"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver video</button>
+                            <a href="manuales/Manual_GFORCE_RFD_Analyzer_v12.913.pdf" class="download-btn dl-alt" target="_blank" rel="noopener">Manual de uso (PDF)</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tutorial-card fade-in" id="tutorial-jumpanalyzer">
+                    <button type="button" class="tutorial-thumb" data-video="jumpanalyzer" aria-label="Ver el video tutorial de GARRIDO JumpAnalyzer">
+                        <img src="videos/poster_jumpanalyzer_v6.9.jpg" alt="" width="1280" height="720" loading="lazy">
+                        <span class="tutorial-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                        <span class="tutorial-duration">6:08</span>
+                    </button>
+                    <div class="tutorial-body">
+                        <h3>GARRIDO JumpAnalyzer</h3>
+                        <p class="tutorial-meta">Plataforma de fuerza · versión 6.9</p>
+                        <p class="tutorial-text">Cómo preparar la medición, medir y guardar un salto, leer los resultados de cada tipo de salto y exportar el informe.</p>
+                        <div class="tutorial-actions">
+                            <button type="button" class="download-btn" data-video="jumpanalyzer"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver video</button>
+                            <a href="manuales/Manual_JumpAnalyzer_PRO_v6.9.pdf" class="download-btn dl-alt" target="_blank" rel="noopener">Manual de uso (PDF)</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <p class="tutorials-note">Las imágenes de los videos usan un deportista de demostración.</p>
+        </div>
+    </section>
+
+    <!-- Video tutorial window -->
+    <dialog class="video-modal" id="video-modal" aria-labelledby="video-modal-title">
+        <div class="video-modal-box">
+            <div class="video-modal-head">
+                <div>
+                    <p class="video-modal-kicker">Video tutorial</p>
+                    <h3 id="video-modal-title">G-Force RFD Analyzer</h3>
+                    <p class="video-modal-meta" id="video-modal-meta"></p>
+                </div>
+                <button type="button" class="video-modal-close" aria-label="Cerrar el video">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+            </div>
+            <div class="video-modal-main">
+                <div class="video-modal-player">
+                    <video id="video-modal-video" controls playsinline preload="none"></video>
+                </div>
+                <div class="video-modal-side">
+                    <div class="video-modal-side-inner">
+                        <p class="video-modal-side-title">Capítulos</p>
+                        <ol class="video-modal-chapters" id="video-modal-chapters"></ol>
+                        <a id="video-modal-manual" href="manuales/Manual_GFORCE_RFD_Analyzer_v12.913.pdf" class="download-btn dl-alt dl-manual" target="_blank" rel="noopener">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM9 4h2v5l-1-.75L9 9V4zm9 16H6V4h1v9l3-2.25L13 13V4h5v16z"/></svg>
+                            <span class="dl-text"><span class="dl-name">Manual de uso</span><span class="dl-meta" id="video-modal-manual-meta">PDF · versión 12.913</span></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
 
     <!-- Floating WhatsApp Button -->
     <a href="https://wa.me/56921711836?text=Hola,%20me%20interesa%20conocer%20más%20sobre%20Garrido%20Sportech" target="_blank" class="whatsapp-float" aria-label="Contactar por WhatsApp">
@@ -1400,6 +1831,161 @@
         document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => {
             observer.observe(el);
         });
+    </script>
+
+    <script>
+        // Video tutorial window
+        (function () {
+            const VIDEOS = {
+                gforce: {
+                    title: 'G-Force RFD Analyzer',
+                    meta: 'Plataforma de fuerza y celda de carga · versión 12.913 · 11 min',
+                    src: 'videos/Tutorial_GFORCE_RFD_Analyzer_v12.913.mp4',
+                    poster: 'videos/poster_gforce_v12.913.jpg',
+                    manual: 'manuales/Manual_GFORCE_RFD_Analyzer_v12.913.pdf',
+                    manualMeta: 'PDF · versión 12.913',
+                    chapters: [
+                        [0, 'Introducción'],
+                        [14.62, '1 · La pantalla principal'],
+                        [60.43, '2 · Preparar la sesión'],
+                        [149.14, '3 · Medir y guardar un intento'],
+                        [219.5, '4 · Leer los resultados'],
+                        [291.72, '5 · Tipos de prueba'],
+                        [351.14, '6 · Filtro y opciones avanzadas'],
+                        [389.69, '7 · Intentos, historial y sesiones'],
+                        [439.82, '8 · Asimetrías y ratios'],
+                        [465.62, '9 · Seguimiento: MDC y Z-Score'],
+                        [505.49, '10 · Exportar: PDF, Excel y CSV'],
+                        [547.25, '11 · Juegos controlados por la fuerza'],
+                        [573.72, '12 · Cómo se calculan las métricas'],
+                        [649.42, '13 · Recomendaciones']
+                    ]
+                },
+                jumpanalyzer: {
+                    title: 'GARRIDO JumpAnalyzer',
+                    meta: 'Plataforma de fuerza · versión 6.9 · 6 min',
+                    src: 'videos/Tutorial_JumpAnalyzer_PRO_v6.9.mp4',
+                    poster: 'videos/poster_jumpanalyzer_v6.9.jpg',
+                    manual: 'manuales/Manual_JumpAnalyzer_PRO_v6.9.pdf',
+                    manualMeta: 'PDF · versión 6.9',
+                    chapters: [
+                        [0, 'Introducción'],
+                        [12.86, '1 · La pantalla principal'],
+                        [53.3, '2 · Preparar la medición'],
+                        [102.96, '3 · Medir y guardar un salto'],
+                        [170.04, '4 · Tipos de salto'],
+                        [216.89, '5 · Avisos e intentos no válidos'],
+                        [259.63, '6 · Exportar e informe'],
+                        [297.36, '7 · Cómo se calculan las métricas'],
+                        [335.38, '8 · Recomendaciones']
+                    ]
+                }
+            };
+
+            const dialog = document.getElementById('video-modal');
+            const video = document.getElementById('video-modal-video');
+            const list = document.getElementById('video-modal-chapters');
+            const manual = document.getElementById('video-modal-manual');
+            const canModal = typeof dialog.showModal === 'function';
+            let current = null;
+            let opener = null;
+
+            function fmt(t) {
+                const s = Math.floor(t) % 60;
+                return Math.floor(t / 60) + ':' + (s < 10 ? '0' : '') + s;
+            }
+
+            function markChapter(t) {
+                const now = typeof t === 'number' ? t : video.currentTime;
+                const buttons = list.querySelectorAll('button');
+                let active = 0;
+                buttons.forEach((b, i) => {
+                    if (parseFloat(b.dataset.t) <= now + 0.25) active = i;
+                });
+                buttons.forEach((b, i) => {
+                    if (i === active) b.setAttribute('aria-current', 'true');
+                    else b.removeAttribute('aria-current');
+                });
+            }
+
+            function load(key) {
+                const v = VIDEOS[key];
+                current = key;
+                document.getElementById('video-modal-title').textContent = v.title;
+                document.getElementById('video-modal-meta').textContent = v.meta;
+                document.getElementById('video-modal-manual-meta').textContent = v.manualMeta;
+                manual.href = v.manual;
+                video.poster = v.poster;
+                video.src = v.src;
+                // a chapter chosen before the previous video loaded must not carry over to this one
+                video.currentTime = 0;
+                list.innerHTML = '';
+                v.chapters.forEach(([t, name]) => {
+                    const li = document.createElement('li');
+                    const b = document.createElement('button');
+                    const time = document.createElement('span');
+                    const label = document.createElement('span');
+                    b.type = 'button';
+                    b.dataset.t = t;
+                    time.className = 'ch-time';
+                    time.textContent = fmt(t);
+                    label.textContent = name;
+                    b.append(time, label);
+                    li.append(b);
+                    list.append(li);
+                });
+                markChapter(0);
+            }
+
+            function play() {
+                const p = video.play();
+                if (p && p.catch) p.catch(() => {});
+            }
+
+            function openVideo(key, autoplay, from) {
+                if (!VIDEOS[key]) return;
+                if (!canModal) {
+                    window.location.href = VIDEOS[key].src;
+                    return;
+                }
+                opener = from || null;
+                if (current !== key) load(key);
+                document.documentElement.classList.add('modal-open');
+                if (!dialog.open) dialog.showModal();
+                if (autoplay) play();
+            }
+
+            document.querySelectorAll('[data-video]').forEach(el => {
+                el.addEventListener('click', () => openVideo(el.dataset.video, true, el));
+            });
+
+            dialog.querySelector('.video-modal-close').addEventListener('click', () => dialog.close());
+
+            dialog.addEventListener('click', e => {
+                if (e.target === dialog) dialog.close();
+            });
+
+            dialog.addEventListener('close', () => {
+                video.pause();
+                document.documentElement.classList.remove('modal-open');
+                if (opener) opener.focus();
+            });
+
+            list.addEventListener('click', e => {
+                const b = e.target.closest('button');
+                if (!b) return;
+                const t = parseFloat(b.dataset.t);
+                video.currentTime = t;
+                markChapter(t);
+                play();
+            });
+
+            video.addEventListener('timeupdate', () => markChapter());
+
+            // garridosportech.cl/#tutorial-gforce or #tutorial-jumpanalyzer opens the video directly
+            const m = /^#tutorial-(gforce|jumpanalyzer)$/.exec(window.location.hash);
+            if (m) openVideo(m[1], false, document.querySelector('#tutorial-' + m[1] + ' .tutorial-thumb'));
+        })();
     </script>
 
     <!-- Garrido Sportech — Widget de Chat IA -->
