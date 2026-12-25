@@ -1,0 +1,32 @@
+name: Publicar ejecutable de G-Jump en el release
+
+# Rama temporal: sube GARRIDO_Jump_v5.0.exe al release gjump-v5.0.
+# El ejecutable anterior queda en el mismo release como *_anterior.exe.
+on:
+  push:
+    branches: [subir-gjump-exe]
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: bce47593f94cae9e980ab10f4a371e058e54295506be54a849821efaff370331
+        run: |
+          set -euo pipefail
+          echo "$SHA  GARRIDO_Jump_v5.0.exe" | sha256sum -c -
+          R="$GITHUB_REPOSITORY"
+          rel=$(gh api "repos/$R/releases/tags/gjump-v5.0" --jq .id)
+          old=$(gh api "repos/$R/releases/$rel" --jq '.assets[] | select(.name=="GARRIDO_Jump_v5.0.exe") | .id')
+          prev=$(gh api "repos/$R/releases/$rel" --jq '.assets[] | select(.name=="GARRIDO_Jump_v5.0_anterior.exe") | .id')
+          if [ -n "$old" ] && [ -z "$prev" ]; then
+            gh api -X PATCH "repos/$R/releases/assets/$old" -f name=GARRIDO_Jump_v5.0_anterior.exe --jq .name
+          fi
+          gh release upload gjump-v5.0 GARRIDO_Jump_v5.0.exe --repo "$R" --clobber
+          gh api "repos/$R/releases/$rel" --jq '.assets[] | [.name, .size] | @tsv'
