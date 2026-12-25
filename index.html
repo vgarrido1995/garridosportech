@@ -1653,6 +1653,14 @@
                             <span class="dl-text"><span class="dl-name">GARRIDO Jump</span><span class="dl-meta">Versión 4 · anterior</span></span>
                         </a>
                     </div>
+                    <a href="manuales/Manual_GJump_v5.0.pdf" class="download-btn dl-alt dl-manual" target="_blank" rel="noopener">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM9 4h2v5l-1-.75L9 9V4zm9 16H6V4h1v9l3-2.25L13 13V4h5v16z"/></svg>
+                        <span class="dl-text"><span class="dl-name">Manual de uso</span><span class="dl-meta">PDF · versión 5.0</span></span>
+                    </a>
+                    <button type="button" class="download-btn dl-alt dl-manual dl-video" data-video="gjump">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        <span class="dl-text"><span class="dl-name">Video tutorial</span><span class="dl-meta">4 min · versión 5.0</span></span>
+                    </button>
                 </div>
 
                 <div class="download-category fade-in" id="drivers">
@@ -1724,6 +1732,23 @@
                         <div class="tutorial-actions">
                             <button type="button" class="download-btn" data-video="jumpanalyzer"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver video</button>
                             <a href="manuales/Manual_JumpAnalyzer_PRO_v6.9.pdf" class="download-btn dl-alt" target="_blank" rel="noopener">Manual de uso (PDF)</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tutorial-card fade-in" id="tutorial-gjump">
+                    <button type="button" class="tutorial-thumb" data-video="gjump" aria-label="Ver el video tutorial de GARRIDO Jump">
+                        <img src="videos/poster_gjump_v5.0.jpg" alt="" width="1280" height="720" loading="lazy">
+                        <span class="tutorial-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                        <span class="tutorial-duration">4:21</span>
+                    </button>
+                    <div class="tutorial-body">
+                        <h3>GARRIDO Jump</h3>
+                        <p class="tutorial-meta">Plataforma de contacto · versión 5.0</p>
+                        <p class="tutorial-text">Cómo preparar la medición, registrar saltos con la alfombra de contacto, leer los resultados e índices de cada tipo de salto y exportar el informe.</p>
+                        <div class="tutorial-actions">
+                            <button type="button" class="download-btn" data-video="gjump"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver video</button>
+                            <a href="manuales/Manual_GJump_v5.0.pdf" class="download-btn dl-alt" target="_blank" rel="noopener">Manual de uso (PDF)</a>
                         </div>
                     </div>
                 </article>
@@ -1883,6 +1908,24 @@
                         [297.36, '7 · Cómo se calculan las métricas'],
                         [335.38, '8 · Recomendaciones']
                     ]
+                },
+                gjump: {
+                    title: 'GARRIDO Jump',
+                    meta: 'Plataforma de contacto · versión 5.0 · 4 min',
+                    src: 'videos/Tutorial_GJump_v5.0.mp4',
+                    poster: 'videos/poster_gjump_v5.0.jpg',
+                    manual: 'manuales/Manual_GJump_v5.0.pdf',
+                    manualMeta: 'PDF · versión 5.0',
+                    chapters: [
+                        [0, 'Introducción'],
+                        [12.83, '1 · La pantalla principal'],
+                        [46.5, '2 · Preparar la medición'],
+                        [86.03, '3 · Registrar saltos'],
+                        [124.67, '4 · Tipos de salto'],
+                        [170.6, '5 · Resultados e índices'],
+                        [203, '6 · Guardar y exportar'],
+                        [229.27, '7 · Recomendaciones']
+                    ]
                 }
             };
 
@@ -1986,8 +2029,8 @@
 
             video.addEventListener('timeupdate', () => markChapter());
 
-            // garridosportech.cl/#tutorial-gforce or #tutorial-jumpanalyzer opens the video directly
-            const m = /^#tutorial-(gforce|jumpanalyzer)$/.exec(window.location.hash);
+            // garridosportech.cl/#tutorial-gforce, #tutorial-jumpanalyzer or #tutorial-gjump opens the video directly
+            const m = /^#tutorial-(gforce|jumpanalyzer|gjump)$/.exec(window.location.hash);
             if (m) openVideo(m[1], false, document.querySelector('#tutorial-' + m[1] + ' .tutorial-thumb'));
         })();
     </script>
